@@ -52,10 +52,12 @@ a {
   text-decoration: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
+/* O design system SPMA não tem tema escuro (docs/design-system.md): a página é
+   sempre clara. Com `color-scheme: dark` no Windows em tema escuro, o
+   navegador desenhava os controles nativos (calendário de data, barras de
+   rolagem, listas de opções) em preto sobre a tela clara. */
+html {
+  color-scheme: light;
 }
 
 @theme inline {

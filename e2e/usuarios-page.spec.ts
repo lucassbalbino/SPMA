@@ -24,6 +24,12 @@ import {
   upsertUsuario,
 } from "./helpers/db";
 import { geradorDeCnpj } from "./helpers/cnpj";
+import {
+  campoSelecao,
+  escolherOpcao,
+  escolherOpcaoPorRotulo,
+  opcoesDoCampo,
+} from "./helpers/selecao";
 import { formatarDocumento } from "../src/lib/validation/mascara-documento";
 import {
   cabecalhosAutenticados,
@@ -99,14 +105,14 @@ test("CA-AU-05: GO logado só vê VO/AL como opções e consegue criar um AL pel
   await page.goto("/usuarios");
   await expect(page).toHaveURL(/\/usuarios$/);
 
-  const opcoes = await page.locator("select#tipo option").allTextContents();
-  // As opções mostram o tipo por extenso, depois do "Selecione" inicial.
-  expect(opcoes).toEqual(["Selecione", "Visualizador Ofertante", "Aluno"]);
+  // As opções mostram o tipo por extenso ("Selecione" é só o texto do campo
+  // vazio, não uma opção).
+  expect(await opcoesDoCampo(page, "tipo")).toEqual(["Visualizador Ofertante", "Aluno"]);
 
   // O campo de documento só aparece depois de escolher o tipo.
-  await page.locator("select#tipo").selectOption("AL");
+  await escolherOpcao(page, "tipo", "AL");
   await page.getByLabel("CPF").fill(CPF_NOVO_AL);
-  await page.locator("select#cdCurso").selectOption(String(cdCursoDoGo));
+  await escolherOpcao(page, "cdCurso", String(cdCursoDoGo));
 
   const [resposta] = await Promise.all([
     page.waitForResponse((res) => res.url().includes("/api/usuarios")),
@@ -127,9 +133,9 @@ test("GO logado não vê os campos de Ofertante/verba (não gere verba)", async 
   expect(login.ok()).toBe(true);
 
   await page.goto("/usuarios");
-  await page.locator("select#tipo").selectOption("VO");
+  await escolherOpcao(page, "tipo", "VO");
 
-  await expect(page.locator("select#cdOfertante")).toHaveCount(0);
+  await expect(campoSelecao(page, "cdOfertante")).toHaveCount(0);
   await expect(page.locator("#vlVerba")).toHaveCount(0);
 });
 
@@ -145,18 +151,18 @@ test("AD-050/GV-23/GV-24: AM logado cria um GO só com o CNPJ - a tela não pede
 
   // AD-050: nome e e-mail só são pedidos na criação de um AM; os demais
   // perfis os declaram depois do 1º login.
-  await page.locator("select#tipo").selectOption("AM");
+  await escolherOpcao(page, "tipo", "AM");
   await expect(page.locator("#nome")).toBeVisible();
   await expect(page.locator("#email")).toBeVisible();
-  await page.locator("select#tipo").selectOption("VO");
+  await escolherOpcao(page, "tipo", "VO");
   await expect(page.locator("#nome")).toHaveCount(0);
   await expect(page.locator("#email")).toHaveCount(0);
 
   // GV-23: com GO, só o CNPJ. Nada de Ofertante existente, nome, E-mail, UF,
   // Responsável, Telefone, Município - nem verba (AD-046: a verba é
   // vinculada depois, em /verbas).
-  await page.locator("select#tipo").selectOption("GO");
-  await expect(page.locator("select#cdOfertante")).toHaveCount(0);
+  await escolherOpcao(page, "tipo", "GO");
+  await expect(campoSelecao(page, "cdOfertante")).toHaveCount(0);
   for (const campo of ["nome", "email", "uf", "responsavel", "telefone", "municipio", "vlVerba", "dtVerba"]) {
     await expect(page.locator(`#${campo}`)).toHaveCount(0);
   }
@@ -191,12 +197,12 @@ test("UGO-14: AM logado vincula um VO a um GO existente, escolhido de uma lista"
   await page.goto("/usuarios");
 
   // O seletor de Ofertante só existe depois de escolher o tipo VO.
-  await expect(page.locator("select#cdOfertante")).toHaveCount(0);
-  await page.locator("select#tipo").selectOption("VO");
-  await expect(page.locator("select#cdOfertante")).toBeVisible();
+  await expect(campoSelecao(page, "cdOfertante")).toHaveCount(0);
+  await escolherOpcao(page, "tipo", "VO");
+  await expect(campoSelecao(page, "cdOfertante")).toBeVisible();
 
   await page.getByLabel("CPF").fill(CPF_NOVO_VO);
-  await page.locator("select#cdOfertante").selectOption({ label: NOME_GO_EXISTENTE });
+  await escolherOpcaoPorRotulo(page, "cdOfertante", NOME_GO_EXISTENTE);
 
   const [resposta] = await Promise.all([
     page.waitForResponse((res) => res.url().includes("/api/usuarios")),
@@ -219,7 +225,7 @@ test("REQ-OV-08 (equivalente/UGO-14): AM que tenta criar VO sem escolher o Ofert
   expect(login.ok()).toBe(true);
 
   await page.goto("/usuarios");
-  await page.locator("select#tipo").selectOption("VO");
+  await escolherOpcao(page, "tipo", "VO");
   await page.getByLabel("CPF").fill("40360046037");
   await page.getByRole("button", { name: "Criar usuário" }).click();
 
@@ -237,13 +243,12 @@ test("AVAL-01: o GO só vê no seletor os cursos do próprio Ofertante e não en
   await page.goto("/usuarios");
 
   // O seletor de curso só existe para o tipo AL.
-  await page.locator("select#tipo").selectOption("VO");
-  await expect(page.locator("select#cdCurso")).toHaveCount(0);
+  await escolherOpcao(page, "tipo", "VO");
+  await expect(campoSelecao(page, "cdCurso")).toHaveCount(0);
 
-  await page.locator("select#tipo").selectOption("AL");
-  const opcoes = await page.locator("select#cdCurso option").allTextContents();
+  await escolherOpcao(page, "tipo", "AL");
   // RU-11: sem P8, a formação aparece pelo texto de reserva, sem "#".
-  expect(opcoes).toEqual(["Selecione", `Formação sem nome (nº ${cdCursoDoGo})`]);
+  expect(await opcoesDoCampo(page, "cdCurso")).toEqual([`Formação sem nome (nº ${cdCursoDoGo})`]);
 
   await page.getByLabel("CPF").fill(CPF_NOVO_AL_SEM_CURSO);
   await page.getByRole("button", { name: "Criar usuário" }).click();
@@ -263,7 +268,7 @@ test("GU-02: abrir /usuarios/novo termina em /usuarios com o formulário de cria
   await page.goto("/usuarios/novo");
 
   await expect(page).toHaveURL(/\/usuarios$/);
-  await expect(page.locator("select#tipo")).toBeVisible();
+  await expect(campoSelecao(page, "tipo")).toBeVisible();
   await expect(page.getByRole("button", { name: "Criar usuário" })).toBeVisible();
 });
 
@@ -503,7 +508,7 @@ test.describe("lista da Gestão de usuários", () => {
     await page.getByLabel("Buscar usuários").fill(CPF_CRIADO_PELA_LISTA);
     await expect(page.getByText("Nenhum usuário encontrado.")).toBeVisible();
 
-    await page.locator("select#tipo").selectOption("VT");
+    await escolherOpcao(page, "tipo", "VT");
     await page.getByLabel("CPF").fill(CPF_CRIADO_PELA_LISTA);
     await page.getByRole("button", { name: "Criar usuário" }).click();
 

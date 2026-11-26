@@ -24,6 +24,7 @@ import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { SelecaoSimples } from "@/components/formulario/SelecaoSimples";
 import { TIPOS_PERMITIDOS } from "@/lib/auth/cascata";
 import { NOME_TIPO_USUARIO } from "@/lib/ui/tipos-usuario";
 import { usuarioSchema } from "@/lib/validation/schemas/usuario.schema";
@@ -159,21 +160,13 @@ export function NovoUsuarioForm({
       <FieldGroup>
         <Field data-invalid={!!erro}>
           <FieldLabel htmlFor="tipo">Tipo</FieldLabel>
-          <select
+          <SelecaoSimples
             id="tipo"
-            name="tipo"
-            value={tipo}
-            onChange={(event) => handleTipoChange(event.target.value as TipoUsuario | "")}
-            disabled={enviando}
-            className="h-8 w-full rounded-lg border border-input bg-transparent px-2.5 text-base outline-none md:text-sm dark:bg-input/30"
-          >
-            <option value="">Selecione</option>
-            {tiposPermitidos.map((opcao) => (
-              <option key={opcao} value={opcao}>
-                {NOME_TIPO_USUARIO[opcao]}
-              </option>
-            ))}
-          </select>
+            valor={tipo}
+            aoAlterar={(valor) => handleTipoChange(valor as TipoUsuario | "")}
+            desabilitado={enviando}
+            opcoes={tiposPermitidos.map((opcao) => ({ valor: opcao, rotulo: NOME_TIPO_USUARIO[opcao] }))}
+          />
         </Field>
         {tipo && (
           <>
@@ -219,21 +212,16 @@ export function NovoUsuarioForm({
             {pedeGoParaVo && (
               <Field data-invalid={!!erro}>
                 <FieldLabel htmlFor="cdOfertante">Ofertante</FieldLabel>
-                <select
+                <SelecaoSimples
                   id="cdOfertante"
-                  name="cdOfertante"
-                  value={cdOfertante}
-                  onChange={(event) => setCdOfertante(event.target.value)}
-                  disabled={enviando || gos.length === 0}
-                  className="h-8 w-full rounded-lg border border-input bg-transparent px-2.5 text-base outline-none md:text-sm dark:bg-input/30"
-                >
-                  <option value="">Selecione</option>
-                  {gos.map((go) => (
-                    <option key={go.documento} value={go.documento}>
-                      {go.nome ?? formatarDocumento(go.documento)}
-                    </option>
-                  ))}
-                </select>
+                  valor={cdOfertante}
+                  aoAlterar={setCdOfertante}
+                  desabilitado={enviando || gos.length === 0}
+                  opcoes={gos.map((go) => ({
+                    valor: go.documento,
+                    rotulo: go.nome ?? formatarDocumento(go.documento),
+                  }))}
+                />
                 {gos.length === 0 && (
                   <p className="text-sm text-muted-foreground">
                     Nenhum Ofertante cadastrado - cadastre um antes de criar o vinculado.
@@ -244,21 +232,16 @@ export function NovoUsuarioForm({
             {pedeCurso && (
               <Field data-invalid={!!erro}>
                 <FieldLabel htmlFor="cdCurso">Formação</FieldLabel>
-                <select
+                <SelecaoSimples
                   id="cdCurso"
-                  name="cdCurso"
-                  value={cdCurso}
-                  onChange={(event) => setCdCurso(event.target.value)}
-                  disabled={enviando || cursosDisponiveis.length === 0}
-                  className="h-8 w-full rounded-lg border border-input bg-transparent px-2.5 text-base outline-none md:text-sm dark:bg-input/30"
-                >
-                  <option value="">Selecione</option>
-                  {cursosDisponiveis.map((curso) => (
-                    <option key={curso.cdCurso} value={curso.cdCurso}>
-                      {nomeDaFormacao(curso.nome, curso.cdCurso)}
-                    </option>
-                  ))}
-                </select>
+                  valor={cdCurso}
+                  aoAlterar={setCdCurso}
+                  desabilitado={enviando || cursosDisponiveis.length === 0}
+                  opcoes={cursosDisponiveis.map((curso) => ({
+                    valor: String(curso.cdCurso),
+                    rotulo: nomeDaFormacao(curso.nome, curso.cdCurso),
+                  }))}
+                />
                 {cursosDisponiveis.length === 0 && (
                   <p className="text-sm text-muted-foreground">
                     Nenhuma formação disponível - crie uma formação antes de criar o aluno.

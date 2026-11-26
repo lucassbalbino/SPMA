@@ -12,6 +12,7 @@ import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { SelecaoSimples } from "@/components/formulario/SelecaoSimples";
 import { headerCSRF } from "@/lib/security/csrf-client";
 import { verbaSchema } from "@/lib/validation/schemas/verba.schema";
 import { formatarDocumento } from "@/lib/validation/mascara-documento";
@@ -75,23 +76,19 @@ export function NovaVerbaForm({ gos }: { gos: OpcaoGo[] }) {
       <FieldGroup>
         <Field data-invalid={!!erro}>
           <FieldLabel htmlFor="cdOfertante">Gestor Ofertante</FieldLabel>
-          <select
+          <SelecaoSimples
             id="cdOfertante"
-            name="cdOfertante"
-            value={cdOfertante}
-            onChange={(event) => setCdOfertante(event.target.value)}
-            disabled={enviando || semGo}
-            className="h-8 w-full rounded-lg border border-input bg-transparent px-2.5 text-base outline-none md:text-sm dark:bg-input/30"
-          >
-            <option value="">Selecione o Gestor Ofertante</option>
-            {gos.map((go) => (
-              <option key={go.documento} value={go.documento}>
-                {go.nome
-                  ? `${go.nome} — ${formatarDocumento(go.documento)}`
-                  : formatarDocumento(go.documento)}
-              </option>
-            ))}
-          </select>
+            valor={cdOfertante}
+            aoAlterar={setCdOfertante}
+            desabilitado={enviando || semGo}
+            placeholder="Selecione o Gestor Ofertante"
+            opcoes={gos.map((go) => ({
+              valor: go.documento,
+              rotulo: go.nome
+                ? `${go.nome} — ${formatarDocumento(go.documento)}`
+                : formatarDocumento(go.documento),
+            }))}
+          />
           {semGo && (
             <p className="text-sm text-muted-foreground">
               Nenhum Ofertante cadastrado - cadastre um Gestor Ofertante antes de criar um recurso.
