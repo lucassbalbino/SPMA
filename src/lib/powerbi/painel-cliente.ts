@@ -31,6 +31,7 @@ export interface ConfigEmbed {
   accessToken: string;
   tokenType: number;
   permissions: number;
+  settings: { panes: { pageNavigation: { visible: boolean } } };
 }
 
 export interface DependenciasPainel<E> {
@@ -94,6 +95,9 @@ export function iniciarPainelPowerBi<E>(
           accessToken: d.embedToken,
           tokenType: deps.models.TokenType.Embed,
           permissions: deps.models.Permissions.Read,
+          // A navegação de páginas do Power BI fica oculta (pedido do
+          // cliente, 2026-11-30): o relatório se navega pelos botões dele.
+          settings: { panes: { pageNavigation: { visible: false } } },
         });
         relatorio.on("error", () => {
           if (!parado) {

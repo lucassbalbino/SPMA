@@ -75,7 +75,7 @@ describe("calcularEspera (PBI-11)", () => {
 });
 
 describe("montagem e renovação (PBI-11)", () => {
-  it("o primeiro ingresso monta o relatório uma vez, só leitura, com o token de embed", async () => {
+  it("o primeiro ingresso monta o relatório uma vez, só leitura, com o token de embed e sem a navegação de páginas", async () => {
     const c = cenario([ingresso("token-1")]);
     await tarefas();
 
@@ -87,6 +87,7 @@ describe("montagem e renovação (PBI-11)", () => {
       accessToken: "token-1",
       tokenType: 7,
       permissions: 9,
+      settings: { panes: { pageNavigation: { visible: false } } },
     });
     expect(c.status).toEqual([""]);
   });

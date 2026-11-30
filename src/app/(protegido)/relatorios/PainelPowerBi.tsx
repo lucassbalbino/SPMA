@@ -10,12 +10,22 @@
 // Não recebe props: nenhum dado do usuário passa por aqui. A identidade sai
 // da sessão, no servidor (PBI-05). O iframe ganha o tamanho por
 // `element.style` (CSSOM), que a CSP por nonce permite; nada de `style=`.
+//
+// O botão "Tela cheia" põe o contêiner do relatório em tela cheia pela
+// Fullscreen API do navegador. O botão fica fora do contêiner, então quem
+// sai da tela cheia é o Esc (o navegador avisa ao entrar).
 import { useEffect, useRef, useState } from "react";
+import { Maximize } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { MENSAGEM_INDISPONIVEL, iniciarPainelPowerBi } from "@/lib/powerbi/painel-cliente";
 
 export function PainelPowerBi() {
   const container = useRef<HTMLDivElement>(null);
   const [status, setStatus] = useState("");
+
+  function abrirTelaCheia() {
+    void container.current?.requestFullscreen().catch(() => {});
+  }
 
   useEffect(() => {
     const elemento = container.current;
@@ -63,10 +73,23 @@ export function PainelPowerBi() {
 
   return (
     <div className="flex flex-col gap-3">
+      <div className="flex justify-end">
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          data-testid="relatorio-tela-cheia"
+          disabled={status !== ""}
+          onClick={abrirTelaCheia}
+        >
+          <Maximize aria-hidden="true" />
+          Tela cheia
+        </Button>
+      </div>
       <div
         ref={container}
         data-testid="relatorio-powerbi"
-        className="aspect-video w-full overflow-hidden rounded-lg border border-border bg-spma-surface"
+        className="aspect-video w-full overflow-hidden rounded-lg border border-border bg-spma-surface [&:fullscreen]:rounded-none [&:fullscreen]:border-0"
       />
       <p role="status" data-testid="relatorio-status" className="text-spma-body-md text-destructive">
         {status}
