@@ -22,7 +22,7 @@ export interface Modulo {
   itens: ItemNavegacao[];
 }
 
-const PAINEL: ItemNavegacao = { rotulo: "Painel", href: "/painel" };
+const PAINEL: ItemNavegacao = { rotulo: "Início", href: "/painel" };
 // GU-01: criar e consultar usuários moram na mesma página. O endereço
 // antigo (`/usuarios/novo`) só redireciona para cá.
 const GESTAO_USUARIOS: ItemNavegacao = { rotulo: "Gestão de Usuários", href: "/usuarios" };
@@ -47,8 +47,8 @@ const VERBAS: ItemNavegacao = { rotulo: "Gestão de Recursos", href: "/verbas" }
 // painel em `lib/powerbi/catalogo.ts` recebe o módulo, e só eles (o teste de
 // navegação confere); o AL fica de fora. A rota `GET /api/powerbi/embed`
 // continua sendo a autoridade (AD-033).
-const RELATORIOS: ItemNavegacao = { rotulo: "Visualização de Relatórios", href: "/relatorios" };
-const MODULO_RELATORIOS: Modulo = { rotulo: "Visualização de Relatórios", itens: [RELATORIOS] };
+const RELATORIOS: ItemNavegacao = { rotulo: "Painel de Dados", href: "/relatorios" };
+const MODULO_RELATORIOS: Modulo = { rotulo: "Painel de Dados", itens: [RELATORIOS] };
 
 const CURSOS = [PRE_CURSOS, POS_CURSOS, AVALIACOES];
 // AD-040: quem pode criar curso (AM e GO, `podeGerenciarPreCurso`) ganha o
@@ -141,7 +141,7 @@ export const ROTAS_COM_SESSAO: readonly string[] = [
   ]),
 ];
 
-/** Itens do cabeçalho: "Painel" + os itens de todos os módulos do perfil. */
+/** Itens do cabeçalho: "Início" + os itens de todos os módulos do perfil. */
 export function navegacaoDoPerfil(tipo: TipoUsuario): ItemNavegacao[] {
   return [PAINEL, ...MODULOS_POR_PERFIL[tipo].flatMap((modulo) => modulo.itens)];
 }

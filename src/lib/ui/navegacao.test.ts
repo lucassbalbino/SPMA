@@ -65,25 +65,25 @@ const MODULOS_ESPERADOS: Record<TipoUsuario, string[]> = {
     "Gestão de Usuários",
     "Gestão de Recursos",
     "Gestão de Formações",
-    "Visualização de Relatórios",
+    "Painel de Dados",
     "Editar Perfil",
   ],
   GT: [
     "Gestão de Usuários",
     "Gestão de Recursos",
     "Gestão de Formações",
-    "Visualização de Relatórios",
+    "Painel de Dados",
     "Editar Perfil",
   ],
-  VT: ["Gestão de Formações", "Visualização de Relatórios", "Editar Perfil"],
+  VT: ["Gestão de Formações", "Painel de Dados", "Editar Perfil"],
   GO: [
     "Gestão de Usuários",
     "Gestão de Recursos",
     "Minhas Formações",
-    "Visualização de Relatórios",
+    "Painel de Dados",
     "Editar Perfil",
   ],
-  VO: ["Gestão de Recursos", "Minhas Formações", "Visualização de Relatórios", "Editar Perfil"],
+  VO: ["Gestão de Recursos", "Minhas Formações", "Painel de Dados", "Editar Perfil"],
   AL: ["Minha avaliação", "Editar Perfil"],
 };
 
@@ -160,14 +160,14 @@ describe("navegacaoDoPerfil", () => {
   // RU-36 (revisão de usabilidade): os rótulos do menu, pelos termos do cliente.
   it("RU-36: o menu do AM usa os nomes por extenso, na ordem da tabela", () => {
     expect(navegacaoDoPerfil(TipoUsuario.AM).map((item) => item.rotulo)).toEqual([
-      "Painel",
+      "Início",
       "Gestão de Usuários",
       "Gestão de Recursos",
       "Nova Formação",
       "Cadastro de Formação",
       "Avaliação de Formação",
       "Avaliações Aluno",
-      "Visualização de Relatórios",
+      "Painel de Dados",
       "Editar Perfil",
     ]);
   });
@@ -179,8 +179,8 @@ describe("navegacaoDoPerfil", () => {
     "PBI-10: %s tem o módulo de relatórios se, e só se, tem painel no catálogo",
     (tipo) => {
       const temPainel = painelDoPerfil(tipo) !== null;
-      expect(modulosDoPerfil(tipo).includes("Visualização de Relatórios")).toBe(temPainel);
-      expect(rotuloDe(tipo, "/relatorios") === "Visualização de Relatórios").toBe(temPainel);
+      expect(modulosDoPerfil(tipo).includes("Painel de Dados")).toBe(temPainel);
+      expect(rotuloDe(tipo, "/relatorios") === "Painel de Dados").toBe(temPainel);
     },
   );
 
@@ -239,7 +239,7 @@ describe("modulosDoPerfil", () => {
 
 describe("hrefAtivo", () => {
   const itens: ItemNavegacao[] = [
-    { rotulo: "Painel", href: "/painel" },
+    { rotulo: "Início", href: "/painel" },
     { rotulo: "Usuários", href: "/usuarios" },
     { rotulo: "Novo usuário", href: "/usuarios/novo" },
     { rotulo: "Pré-cursos", href: "/pre-cursos" },

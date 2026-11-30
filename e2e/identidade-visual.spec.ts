@@ -294,7 +294,7 @@ test.describe("casca comum", () => {
     await expect(pagina.getByTestId("casca-cabecalho")).toBeVisible();
     const links = linksDoMenu(pagina);
     await expect(links).toHaveText([
-      "Painel",
+      "Início",
       "Gestão de Usuários",
       // GV-27 (AD-046): o GT ganhou "Verbas", hoje "Gestão de Recursos" (RU-36).
       "Gestão de Recursos",
@@ -302,7 +302,7 @@ test.describe("casca comum", () => {
       "Avaliação de Formação",
       "Avaliações Aluno",
       // PBI-10 (dashboard-powerbi): o GT ganhou o dashboard Power BI.
-      "Visualização de Relatórios",
+      "Painel de Dados",
       // RU-47: Editar Perfil fecha o menu de todos os perfis.
       "Editar Perfil",
     ]);
@@ -366,19 +366,19 @@ test.describe("menu de navegação por perfil", () => {
 
   // GV-27 (gestao-de-verbas, AD-046): "Verbas" entrou depois de "Gestão de
   // usuários" - o total de itens do GT subiu de 5 para 6. PBI-10
-  // (dashboard-powerbi): "Visualização de Relatórios" antes de "Editar Perfil".
+  // (dashboard-powerbi): "Painel de Dados" antes de "Editar Perfil".
   test("UI-02/GV-27: GT vê os itens da tabela do design", async ({ page }) => {
     await logar(page, CPF_NAV_GT, SENHA);
     await page.goto("/painel");
 
     await expect(linksDoMenu(page)).toHaveText([
-      "Painel",
+      "Início",
       "Gestão de Usuários",
       "Gestão de Recursos",
       "Cadastro de Formação",
       "Avaliação de Formação",
       "Avaliações Aluno",
-      "Visualização de Relatórios",
+      "Painel de Dados",
       // RU-47: Editar Perfil fecha o menu de todos os perfis.
       "Editar Perfil",
     ]);
@@ -393,7 +393,7 @@ test.describe("menu de navegação por perfil", () => {
     await page.goto("/painel");
 
     // RU-47: "Meus dados" passou a se chamar "Editar Perfil".
-    await expect(linksDoMenu(page)).toHaveText(["Painel", "Minha avaliação", "Editar Perfil"]);
+    await expect(linksDoMenu(page)).toHaveText(["Início", "Minha avaliação", "Editar Perfil"]);
   });
 
   test("UI-02: AL não vê Pré-cursos nem Pós-cursos", async ({ page }) => {
@@ -412,7 +412,7 @@ test.describe("menu de navegação por perfil", () => {
     const menu = menuDaCasca(page);
     await expect(menu.getByRole("link", { name: "Gestão de Usuários" })).toHaveCount(0);
     // O menu renderizou: a ausência acima é do item, não do menu inteiro.
-    await expect(menu.getByRole("link", { name: "Painel" })).toHaveCount(1);
+    await expect(menu.getByRole("link", { name: "Início" })).toHaveCount(1);
   });
 
   test("UI-03: em /avaliacoes só o item de /avaliacoes tem aria-current=page", async ({
@@ -453,7 +453,7 @@ test.describe("menu de navegação por perfil", () => {
     // UI-03 vale para toda rota que casa com um item, nao so /avaliacoes.
     // Inclui as rotas-filhas, onde quem deve ficar marcado e o item pai.
     const esperado: Array<[string, string]> = [
-      ["/painel", "Painel"],
+      ["/painel", "Início"],
       ["/usuarios", "Gestão de Usuários"],
       ["/pre-cursos", "Cadastro de Formação"],
       ["/pos-cursos", "Avaliação de Formação"],

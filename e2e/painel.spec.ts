@@ -59,7 +59,7 @@ test("RU-34: o painel do GT diz o perfil por extenso e o que ele está apto a re
     "Gestão de Recursos",
     "Gestão de Formações",
     // PBI-10 (dashboard-powerbi): o GT ganhou o dashboard Power BI.
-    "Visualização de Relatórios",
+    "Painel de Dados",
     "Editar Perfil",
   ]);
 });

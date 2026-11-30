@@ -40,7 +40,7 @@ test("PBI-01/PBI-12: o GT vê o título e o contêiner e, sem configuração, o 
 
   await page.goto("/relatorios");
 
-  await expect(page.getByRole("heading", { level: 1, name: "Visualização de Relatórios" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Painel de Dados" })).toBeVisible();
   await expect(page.getByTestId("relatorio-powerbi")).toBeVisible();
   await expect(page.getByTestId("relatorio-status")).toHaveText(
     "Dashboard indisponível. Entre novamente ou tente mais tarde.",

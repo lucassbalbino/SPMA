@@ -1,4 +1,4 @@
-// /relatorios - Visualização de Relatórios (dashboard-powerbi, AD-056).
+// /relatorios - Painel de Dados (dashboard-powerbi, AD-056).
 //
 // O relatório do Power BI do cliente, embutido com o RLS aplicado pela
 // identidade da sessão. Quem pode ver sai do catálogo
@@ -32,7 +32,7 @@ export default async function RelatoriosPage() {
   return (
     <section aria-labelledby="relatorios-titulo" className="flex flex-col gap-4">
       <h1 id="relatorios-titulo" className="text-spma-heading-lg text-spma-ink-900">
-        Visualização de Relatórios
+        Painel de Dados
       </h1>
       <PainelPowerBi />
     </section>
