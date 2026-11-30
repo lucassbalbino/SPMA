@@ -81,7 +81,7 @@ Conferido sem rolagem no login e no painel em 1024x640, 1280x585, 1366x641, 1440
 
 ## Casca e painel
 
-- `src/components/layout/CascaProtegida.tsx` monta a estrutura da print do painel: o menu lateral (`MenuLateral`) à esquerda; o cabeçalho de 74px com os selos dos parceiros, a UnB e o usuário com a seta; o `<main>` (máximo de 60rem, centralizado na coluna, espaço vertical de 16 a 32px conforme a altura da janela, dentro do `casca-conteudo`, que é quem rola) em fundo branco; e o rodapé com créditos e versão.
+- `src/components/layout/CascaProtegida.tsx` monta a estrutura da print do painel: o menu lateral (`MenuLateral`) à esquerda; o cabeçalho de 74px com a UnB, os selos do Ministério e do Governo (nessa ordem) e o usuário com a seta; o `<main>` (máximo de 60rem, centralizado na coluna, espaço vertical de 16 a 32px conforme a altura da janela, dentro do `casca-conteudo`, que é quem rola) em fundo branco; e o rodapé com créditos e versão.
 - `MenuLateral` é o `casca-menu` dos testes: a marca com o nome do sistema, o bloco "Perfil" com a seta, a navegação e o "Recolher menu" (seta para a esquerda). O bloco Perfil e o Recolher só aparecem a partir de `lg`. Abaixo de `lg` o menu vira um bloco no topo e os links quebram linha, sem JavaScript (UI-07).
 - O cabeçalho é o `casca-cabecalho` dos testes: nome e perfil do usuário. A seta do usuário (e a do bloco Perfil) abre o `MenuDaConta`, um `<details>` nativo com nome, perfil, sigla e o **Sair**. Abre sem JavaScript; o JS só fecha ao clicar fora ou com Esc.
 - Item ativo do menu: fundo `primary-50`, texto `primary-700` em negrito, ícone preenchido em `primary-600` e a barra de 3px na borda. A linha divisória entra antes de "Editar Perfil" (`separadorAntes` em `icones-navegacao.ts`).

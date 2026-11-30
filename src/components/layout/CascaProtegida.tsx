@@ -1,8 +1,8 @@
 // Casca comum de toda rota do grupo (protegido) - UI-01, UI-06, UI-07 -, igual
 // à tela de referência do painel no design system SPMA
 // (docs/design-system.md): menu lateral à esquerda; cabeçalho com os
-// parceiros (o logotipo do Ministério do Turismo com o do Governo do Brasil, e
-// a UnB) e o usuário com a seta do menu da
+// parceiros (a UnB, e o logotipo do Ministério do Turismo com o do Governo do
+// Brasil) e o usuário com a seta do menu da
 // conta; área de conteúdo branca; rodapé com os créditos e a versão.
 //
 // Server Component: recebe o `usuario` já resolvido por requireSession() no
@@ -58,15 +58,9 @@ export function CascaProtegida({
             aria-label="Realização e apoio"
             className="hidden h-11 items-center gap-2.5 border-r border-spma-divider pr-8 md:flex"
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/brand/mtur-governo-federal.png"
-              alt="Ministério do Turismo e Governo do Brasil"
-              width={760}
-              height={180}
-              className="h-10 w-auto"
-            />
-            <span className="ml-3.5 flex items-center gap-2">
+            {/* UnB à esquerda e o Ministério à direita (pedido do cliente,
+                2026-11-30). */}
+            <span className="flex items-center gap-2">
               {/* <img> simples, não next/image: o next/image grava
                   style="color:transparent" no elemento, e a CSP do projeto
                   (style-src só com nonce, em proxy.ts) bloqueia atributo
@@ -77,6 +71,14 @@ export function CascaProtegida({
                 UnB
               </span>
             </span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/brand/mtur-governo-federal.png"
+              alt="Ministério do Turismo e Governo do Brasil"
+              width={760}
+              height={180}
+              className="ml-3.5 h-10 w-auto"
+            />
           </div>
 
           <MenuDaConta
