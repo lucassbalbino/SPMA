@@ -14,9 +14,10 @@
 //
 // Layout da tela de referência do design system SPMA (docs/design-system.md):
 // à esquerda a marca, o nome do sistema, a PNQT, a descrição, a colagem em
-// losangos e a faixa de parceiros (que atravessa a tela toda); à direita o
-// cartão de acesso, com o aviso de veracidade. As fotos dos losangos ainda não
-// existem: entram como espaço reservado até chegarem.
+// losangos; à direita o cartão de acesso, com o aviso de veracidade, e sob
+// ele os logos dos parceiros, na faixa branca que atravessa a tela toda. As
+// fotos dos losangos ainda não existem: entram como espaço reservado até
+// chegarem.
 //
 // Nada de `style=` aqui: a CSP bloqueia atributo style (posições e tamanhos
 // vão em classe).
@@ -26,10 +27,9 @@ import { Card, CardContent } from "@/components/ui/card";
 import { LoginForm } from "./LoginForm";
 
 
-/** Grupo da faixa de parceiros: rótulo ao lado do logo, ou acima entre lg e xl. */
-const GRUPO_PARCEIRO =
-  "flex shrink-0 items-center gap-4 lg:max-xl:flex-col lg:max-xl:items-start lg:max-xl:gap-1.5";
-const DIVISOR_PARCEIRO = "hidden h-14 w-px shrink-0 bg-spma-divider sm:block lg:max-xl:h-11";
+/** Grupo da faixa de parceiros: rótulo ao lado do logo. */
+const GRUPO_PARCEIRO = "flex shrink-0 items-center gap-4 lg:max-xl:gap-2";
+const DIVISOR_PARCEIRO = "hidden h-14 w-px shrink-0 bg-spma-divider sm:block lg:h-10";
 
 /**
  * Um losango da colagem: espaço reservado para a foto. Tamanho, posição e
@@ -160,48 +160,39 @@ export default async function LoginPage() {
       </main>
 
       {/* Parceiros */}
-      {/* Uma linha só, cada rótulo ao lado do seu logo. A partir de xl os
-          espaços e os logos encolhem com a largura, e entre xl e 2xl o
-          "Desenvolvido por" passa do fim da coluna da marca, sob a faixa
-          branca, sem chegar ao cartão; entre lg e xl a faixa é estreita
-          demais e os rótulos sobem para cima dos logos.
-          A faixa branca atravessa a tela toda, mas os logos ficam sob a
-          coluna da marca: o <main> continua ocupando as duas linhas da
-          coluna da direita e fica por cima da faixa (z-10), então o cartão
-          não muda de lugar. */}
-      <footer className="order-last flex flex-wrap items-center gap-x-6 gap-y-4 bg-spma-surface px-6 py-8 sm:px-[52px] lg:order-none lg:col-span-2 lg:col-start-1 lg:row-start-2 lg:h-[clamp(84px,14svh,144px)] lg:flex-nowrap lg:gap-x-[clamp(12px,1.2vw,24px)] lg:px-[clamp(20px,2.6vw,52px)] lg:py-0">
-        <div className={GRUPO_PARCEIRO}>
-          <span className="text-spma-caption text-spma-ink-900">Realização:</span>
-          <span className="flex items-center gap-2">
-            {/* <img> simples: o next/image grava style= e a CSP bloqueia. */}
+      {/* A faixa branca atravessa a tela toda, mas os logos (Realização e
+          Apoio, numa linha só) ficam no canto direito, sob o cartão: a borda
+          direita deles casa com a do cartão, que começa 16px depois do início
+          da coluna da direita (53vw) e tem no máximo 670px, ou para no
+          respiro do <main>. O <main> continua ocupando as duas linhas da
+          coluna da direita, por cima da faixa (z-10), então o cartão não
+          muda de lugar.
+          Os logos assentam no pé da faixa. Em 1024x640 e 1280x585 o cartão
+          avança sobre a faixa e sobram ~55px sob ele, daí o respiro de baixo
+          de 8px nas janelas baixas, crescendo com a altura até 40px. */}
+      <footer className="order-last bg-spma-surface px-6 py-8 sm:px-[52px] lg:order-none lg:col-span-2 lg:col-start-1 lg:row-start-2 lg:flex lg:h-[clamp(84px,14svh,144px)] lg:items-end lg:justify-end lg:pt-0 lg:pr-[max(calc(47vw-686px),clamp(16px,3.6vw,56px))] lg:pb-[clamp(8px,calc(9svh-50px),40px)] lg:pl-0">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-4 lg:flex-nowrap lg:gap-x-[clamp(12px,1.2vw,24px)]">
+          <div className={GRUPO_PARCEIRO}>
+            <span className="text-spma-caption text-spma-ink-900">Realização:</span>
+            <span className="flex items-center gap-2">
+              {/* <img> simples: o next/image grava style= e a CSP bloqueia. */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/brand/unb-simbolo.png" alt="" width={65} height={32} />
+              <span className="font-heading text-[24px] leading-none font-bold text-spma-unb-blue">UnB</span>
+            </span>
+          </div>
+          <span aria-hidden="true" className={DIVISOR_PARCEIRO} />
+          <div className={GRUPO_PARCEIRO}>
+            <span className="text-spma-caption text-spma-ink-900">Apoio:</span>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/brand/unb-simbolo.png" alt="" width={65} height={32} />
-            <span className="font-heading text-[24px] leading-none font-bold text-spma-unb-blue">UnB</span>
-          </span>
-        </div>
-        <span aria-hidden="true" className={DIVISOR_PARCEIRO} />
-        <div className={GRUPO_PARCEIRO}>
-          <span className="text-spma-caption text-spma-ink-900">Apoio:</span>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/brand/mtur-governo-federal.png"
-            alt="Ministério do Turismo e Governo do Brasil"
-            width={760}
-            height={180}
-            className="h-auto w-[236px] lg:w-[clamp(170px,14vw,236px)]"
-          />
-        </div>
-        <span aria-hidden="true" className={DIVISOR_PARCEIRO} />
-        <div className={GRUPO_PARCEIRO}>
-          <span className="text-spma-caption text-spma-ink-900">Desenvolvido por:</span>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/brand/sprint-dados.png"
-            alt="Sprint Dados"
-            width={560}
-            height={63}
-            className="h-auto w-[170px] lg:w-[clamp(120px,11vw,170px)]"
-          />
+            <img
+              src="/brand/mtur-governo-federal.png"
+              alt="Ministério do Turismo e Governo do Brasil"
+              width={760}
+              height={180}
+              className="h-auto w-[236px] lg:w-[clamp(150px,12vw,236px)]"
+            />
+          </div>
         </div>
       </footer>
     </div>
