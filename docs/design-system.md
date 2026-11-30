@@ -59,7 +59,7 @@ As duas telas seguem as prints do artefato (grupo **Telas**: `spma-login.png` e 
 |---|---|
 | Login: "Perfil de acesso" + "E-mail" | Um campo só, **CPF ou CNPJ**: o login identifica o perfil sozinho |
 | Login: "Lembrar-me" e "Esqueci minha senha" | Fora até existirem no backend; no lugar vai a dica "Primeiro acesso? Deixe a senha em branco." |
-| Login: fotos em losango | Espaço reservado (losangos em `primary-50`/`primary-100` com ícone de imagem) até chegarem as fotos originais |
+| Login: fotos em losango | Fotos de exemplo recortadas da print do cliente (2026-11-30), em `public/login/` (camareira, turista, recepcionista, chef), em baixa resolução: troque os arquivos pelas originais quando chegarem |
 | Login: Política de Privacidade, Termos de Uso, Suporte | Fora da tela (pedido do cliente, 2026-11-25) |
 | Login: faixa de parceiros só sob a coluna da marca | A faixa branca atravessa a tela toda; os logos (Realização e Apoio) ficam no canto direito, sob o cartão, com a borda direita alinhada à dele (pedido do cliente, 2026-11-30) |
 | Logotipos do Ministério do Turismo e do Governo Federal | Um arquivo só, `public/brand/mtur-governo-federal.png`, no cabeçalho da casca e no "Apoio" do login |

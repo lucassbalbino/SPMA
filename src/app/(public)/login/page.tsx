@@ -16,13 +16,14 @@
 // à esquerda a marca, o nome do sistema, a PNQT, a descrição, a colagem em
 // losangos; à direita o cartão de acesso, com o aviso de veracidade, e sob
 // ele os logos dos parceiros, na faixa branca que atravessa a tela toda. As
-// fotos dos losangos ainda não existem: entram como espaço reservado até
-// chegarem.
+// fotos dos losangos (`public/login/`) foram recortadas da print de exemplo
+// do cliente, em baixa resolução: troque os arquivos quando chegarem as
+// originais.
 //
 // Nada de `style=` aqui: a CSP bloqueia atributo style (posições e tamanhos
 // vão em classe).
 import { connection } from "next/server";
-import { ImageIcon, ShieldCheck, User } from "lucide-react";
+import { ShieldCheck, User } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { LoginForm } from "./LoginForm";
 
@@ -32,16 +33,28 @@ const GRUPO_PARCEIRO = "flex shrink-0 items-center gap-4 lg:max-xl:gap-2";
 const DIVISOR_PARCEIRO = "hidden h-14 w-px shrink-0 bg-spma-divider sm:block lg:h-10";
 
 /**
- * Um losango da colagem: espaço reservado para a foto. Tamanho, posição e
- * raio em % da colagem (198px, 18px e as posições sobre 560px na
- * referência), para a composição encolher inteira junto com a janela.
+ * Um losango da colagem, com a foto. Tamanho, posição e raio em % da colagem
+ * (198px, 18px e as posições sobre 560px na referência), para a composição
+ * encolher inteira junto com a janela.
+ *
+ * A foto fica de pé dentro do quadrado girado: desgirada (-45°) e com
+ * 141,42% (√2) do lado, ela cobre o losango inteiro, e o `overflow-hidden`
+ * do quadrado recorta o que sobra. O fundo `primary-50` só aparece enquanto
+ * a foto carrega.
  */
-function Losango({ className }: { className: string }) {
+function Losango({ foto, className }: { foto: string; className: string }) {
   return (
     <span
-      className={`absolute flex size-[35.36%] rotate-45 items-center justify-center rounded-[9%] ${className}`}
+      className={`absolute size-[35.36%] rotate-45 overflow-hidden rounded-[9%] bg-spma-primary-50 ${className}`}
     >
-      <ImageIcon aria-hidden="true" strokeWidth={1.5} className="size-[max(2.25rem,18%)] -rotate-45 text-spma-primary-300" />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={foto}
+        alt=""
+        width={560}
+        height={560}
+        className="absolute top-1/2 left-1/2 size-[141.42%] max-w-none -translate-x-1/2 -translate-y-1/2 -rotate-45 object-cover"
+      />
     </span>
   );
 }
@@ -94,7 +107,7 @@ export default async function LoginPage() {
           className="spma-pontilhado absolute top-[72%] left-0 hidden h-[clamp(96px,17svh,160px)] w-[136px] lg:block"
         />
 
-        {/* Colagem de fotos em losango (espaço reservado), o maior possível
+        {/* Colagem de fotos em losango, o maior possível
             sem que um losango encoste no texto. Ela sangra 15% do lado para
             fora da coluna, à direita e embaixo (a <section> corta), e os
             losangos da direita e de baixo aparecem cortados, como uma colagem
@@ -115,10 +128,10 @@ export default async function LoginPage() {
           aria-hidden="true"
           className="absolute -z-10 hidden size-(--lado) overflow-hidden [--lado:min(1100px,calc((53vw_+_100svh_-_clamp(84px,14svh,144px)_-_min(80svh,760px)_-_235px)/1.164))] right-[calc(var(--lado)*-0.15)] bottom-[calc(var(--lado)*-0.15)] lg:block"
         >
-          <Losango className="top-[9.1%] left-[34.1%] bg-spma-primary-100" />
-          <Losango className="top-[35.9%] left-[8.75%] bg-spma-primary-50" />
-          <Losango className="top-[36.8%] left-[60.2%] bg-spma-primary-50" />
-          <Losango className="top-[60.9%] left-[35.5%] bg-spma-primary-100" />
+          <Losango foto="/login/camareira.jpg" className="top-[9.1%] left-[34.1%]" />
+          <Losango foto="/login/turista.jpg" className="top-[35.9%] left-[8.75%]" />
+          <Losango foto="/login/recepcionista.jpg" className="top-[36.8%] left-[60.2%]" />
+          <Losango foto="/login/chef.jpg" className="top-[60.9%] left-[35.5%]" />
         </div>
       </section>
 
