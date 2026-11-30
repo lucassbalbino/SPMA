@@ -118,6 +118,23 @@ function whereDaBusca(busca: string | undefined): Prisma.UsuarioWhereInput {
   };
 }
 
+/** Escopo do editor + chip de tipo + busca: o mesmo filtro da lista na tela. */
+function whereDaLista(
+  editor: UsuarioComEscopo,
+  filtro: Omit<FiltroUsuarios, "pagina">,
+  chamador: string,
+): Prisma.UsuarioWhereInput {
+  const escopo = whereUsuariosVisiveis(editor);
+
+  if (escopo === null) {
+    throw new Error(`${chamador} chamado para um perfil sem lista (${editor.tipo})`);
+  }
+
+  return {
+    AND: [escopo, filtro.tipo ? { tipo: filtro.tipo } : {}, whereDaBusca(filtro.busca)],
+  };
+}
+
 /**
  * Uma página da lista (GU-10/11/13/16/18). Só para editores com escopo:
  * quem chama já recusou VT/VO/AL (`whereUsuariosVisiveis === null`).
@@ -130,15 +147,7 @@ export async function consultarUsuarios(
   editor: UsuarioComEscopo,
   filtro: FiltroUsuarios,
 ): Promise<PaginaUsuarios> {
-  const escopo = whereUsuariosVisiveis(editor);
-
-  if (escopo === null) {
-    throw new Error(`consultarUsuarios chamado para um perfil sem lista (${editor.tipo})`);
-  }
-
-  const where: Prisma.UsuarioWhereInput = {
-    AND: [escopo, filtro.tipo ? { tipo: filtro.tipo } : {}, whereDaBusca(filtro.busca)],
-  };
+  const where = whereDaLista(editor, filtro, "consultarUsuarios");
 
   const [total, linhas] = await prisma.$transaction([
     prisma.usuario.count({ where }),
@@ -157,6 +166,24 @@ export async function consultarUsuarios(
     pagina: filtro.pagina,
     totalPaginas: totalPaginas(total),
   };
+}
+
+/**
+ * Todas as linhas da lista com o filtro da tela, sem paginar: o que a
+ * exportação para Excel leva. Mesmo `where`, mesma ordem e mesmas 4 colunas
+ * de `consultarUsuarios`, então a planilha tem exatamente o que a tela
+ * mostra, página a página. Não pagina de propósito, ao contrário da lista
+ * (GU-13): o teto é o próprio escopo do editor, já autorizado.
+ */
+export async function listarUsuariosParaExportar(
+  editor: UsuarioComEscopo,
+  filtro: Omit<FiltroUsuarios, "pagina">,
+): Promise<UsuarioListado[]> {
+  return prisma.usuario.findMany({
+    where: whereDaLista(editor, filtro, "listarUsuariosParaExportar"),
+    select: COLUNAS_LISTADAS,
+    orderBy: [{ nome: "asc" }, { documento: "asc" }],
+  });
 }
 
 /**

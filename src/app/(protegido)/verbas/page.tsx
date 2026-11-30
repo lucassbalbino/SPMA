@@ -11,8 +11,9 @@
 import { podeGerenciarVerba, podeLerVerba, requireSession } from "@/lib/auth/guards";
 import { prisma } from "@/lib/db/prisma";
 import { listarVerbasDoEscopo } from "@/lib/verba/consulta";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { ListaVerbas } from "./ListaVerbas";
+import { Card, CardAction, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { ExportarVerbas } from "./ExportarVerbas";
+import { ListaVerbas, type VerbaDaTela } from "./ListaVerbas";
 import { NovaVerbaForm } from "./NovaVerbaForm";
 
 export default async function VerbasPage() {
@@ -31,7 +32,16 @@ export default async function VerbasPage() {
     );
   }
 
-  const verbas = await listarVerbasDoEscopo(usuario);
+  const verbas: VerbaDaTela[] = (await listarVerbasDoEscopo(usuario)).map((verba) => ({
+    cdVerba: verba.cdVerba,
+    cdOfertante: verba.cdOfertante,
+    nomeOfertante: verba.nomeOfertante,
+    dsVerba: verba.dsVerba,
+    vlVerba: verba.vlVerba.toNumber(),
+    saldoDisponivel: verba.saldoDisponivel.toNumber(),
+    // `DT_Verba` é DATE: meia-noite UTC, então o recorte ISO é o dia.
+    dtVerba: verba.dtVerba ? verba.dtVerba.toISOString().slice(0, 10) : null,
+  }));
 
   // AM/GT criam verba para qualquer GO (REQ-OV-08), inclusive os que ainda
   // não concluíram o onboarding organizacional - é justamente para o GO
@@ -62,21 +72,12 @@ export default async function VerbasPage() {
         <CardHeader>
           {/* RU-37 (doc 3): para o ofertante (GO/VO), o que chega são recursos recebidos. */}
           <CardTitle>{gerencia ? "Recursos" : "Recursos Recebidos"}</CardTitle>
+          <CardAction>
+            <ExportarVerbas verbas={verbas} />
+          </CardAction>
         </CardHeader>
         <CardContent>
-          <ListaVerbas
-            podeEditar={gerencia}
-            verbas={verbas.map((verba) => ({
-              cdVerba: verba.cdVerba,
-              cdOfertante: verba.cdOfertante,
-              nomeOfertante: verba.nomeOfertante,
-              dsVerba: verba.dsVerba,
-              vlVerba: verba.vlVerba.toNumber(),
-              saldoDisponivel: verba.saldoDisponivel.toNumber(),
-              // `DT_Verba` é DATE: meia-noite UTC, então o recorte ISO é o dia.
-              dtVerba: verba.dtVerba ? verba.dtVerba.toISOString().slice(0, 10) : null,
-            }))}
-          />
+          <ListaVerbas podeEditar={gerencia} verbas={verbas} />
         </CardContent>
       </Card>
     </div>

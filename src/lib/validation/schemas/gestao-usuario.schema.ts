@@ -21,6 +21,9 @@ export const consultaUsuariosSchema = z
 
 export type ConsultaUsuariosInput = z.output<typeof consultaUsuariosSchema>;
 
+/** Exportação para Excel: o filtro da lista, sem página (leva todas). */
+export const exportacaoUsuariosSchema = consultaUsuariosSchema.omit({ pagina: true }).strict();
+
 export const edicaoUsuarioSchema = z
   .object({
     documentoAtual: z.string().min(1),

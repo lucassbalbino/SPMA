@@ -12,7 +12,8 @@
 
 import { useEffect, useRef, useState, type ComponentProps } from "react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { BotaoExportarExcel } from "@/components/exportacao/BotaoExportarExcel";
+import { Card, CardAction, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { headerCSRF } from "@/lib/security/csrf-client";
 import { NOME_TIPO_USUARIO } from "@/lib/ui/tipos-usuario";
@@ -85,6 +86,25 @@ export function GestaoUsuarios({
     }
   }
 
+  /**
+   * A planilha de todas as páginas do filtro aplicado (chip e busca), não só
+   * da página aberta. Usa `filtro`, não `textoBusca`: exporta o que a lista
+   * mostra, mesmo no meio da digitação.
+   */
+  async function planilhaDoFiltro(): Promise<Blob> {
+    const res = await fetch("/api/usuarios/exportar", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", ...headerCSRF() },
+      body: JSON.stringify({ tipo: filtro.tipo, busca: filtro.busca || undefined }),
+    });
+
+    if (!res.ok) {
+      throw new Error(`Exportação recusada (${res.status})`);
+    }
+
+    return res.blob();
+  }
+
   /** Recarrega a página atual com os filtros atuais (GU-08). */
   function recarregar() {
     void consultar(filtro);
@@ -119,6 +139,13 @@ export function GestaoUsuarios({
         <Card className="w-full">
           <CardHeader>
             <CardTitle>Usuários Cadastrados</CardTitle>
+            <CardAction>
+              <BotaoExportarExcel
+                prefixoArquivo="usuarios"
+                desabilitado={resultado.total === 0}
+                gerar={planilhaDoFiltro}
+              />
+            </CardAction>
           </CardHeader>
           <CardContent className="flex flex-col gap-4">
             <div role="group" aria-label="Filtrar por tipo" className="flex flex-wrap gap-2">
