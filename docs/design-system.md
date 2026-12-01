@@ -61,8 +61,9 @@ As duas telas seguem as prints do artefato (grupo **Telas**: `spma-login.png` e 
 | Login: "Lembrar-me" e "Esqueci minha senha" | Fora até existirem no backend; no lugar vai a dica "Primeiro acesso? Deixe a senha em branco." |
 | Login: fotos em losango | Fotos de exemplo recortadas da print do cliente (2026-11-30), em `public/login/` (camareira, turista, recepcionista, chef), em baixa resolução: troque os arquivos pelas originais quando chegarem |
 | Login: Política de Privacidade, Termos de Uso, Suporte | Fora da tela (pedido do cliente, 2026-11-25) |
-| Login: faixa de parceiros só sob a coluna da marca | A faixa branca atravessa a tela toda; os logos (Realização e Apoio) ficam no canto direito, sob o cartão, com a borda direita alinhada à dele (pedido do cliente, 2026-11-30) |
-| Logotipos do Ministério do Turismo e do Governo Federal | Um arquivo só, `public/brand/mtur-governo-federal.png`, no cabeçalho da casca e no "Apoio" do login |
+| Login: faixa de parceiros só sob a coluna da marca | A faixa branca atravessa a tela toda; os logos (Execução: UnB · Realização: Ministério do Turismo) ficam no canto direito, sob o cartão, com a borda direita alinhada à dele; com a UnB por extenso a linha avança para a esquerda, sob a coluna da marca (pedido do cliente, 2026-11-30) |
+| Logotipos do Ministério do Turismo e do Governo Federal | Um arquivo só, `public/brand/mtur-governo-federal.png`, no cabeçalho da casca e no login, sempre com o rótulo "Realização:" |
+| Logotipo da UnB | Sempre o símbolo seguido do nome por extenso, `public/brand/unb-horizontal.png`, com o rótulo "Execução:"; nunca o símbolo com a sigla "UnB" (pedido do cliente, 2026-11-30) |
 | Logotipo da empresa desenvolvedora | Fora do login (pedido do cliente, 2026-11-30) |
 | Menu: itens de exemplo (Usuários, Cursos e Projetos…) | Os itens reais de `navegacao.ts`, com os nomes aprovados na revisão de usabilidade |
 | Rodapé: "Versão 1.0.0" | A versão do `package.json` |
@@ -81,7 +82,7 @@ Conferido sem rolagem no login e no painel em 1024x640, 1280x585, 1366x641, 1440
 
 ## Casca e painel
 
-- `src/components/layout/CascaProtegida.tsx` monta a estrutura da print do painel: o menu lateral (`MenuLateral`) à esquerda; o cabeçalho de 74px com a UnB, os selos do Ministério e do Governo (nessa ordem) e o usuário com a seta; o `<main>` (máximo de 60rem, centralizado na coluna, espaço vertical de 16 a 32px conforme a altura da janela, dentro do `casca-conteudo`, que é quem rola) em fundo branco; e o rodapé com créditos e versão.
+- `src/components/layout/CascaProtegida.tsx` monta a estrutura da print do painel: o menu lateral (`MenuLateral`) à esquerda; o cabeçalho de 74px com "Execução:" e a UnB por extenso, "Realização:" e os selos do Ministério e do Governo (nessa ordem) e o usuário com a seta (abaixo de 1280px os rótulos sobem para cima dos logos, que encolhem); o `<main>` (máximo de 60rem, centralizado na coluna, espaço vertical de 16 a 32px conforme a altura da janela, dentro do `casca-conteudo`, que é quem rola) em fundo branco; e o rodapé com créditos e versão.
 - `MenuLateral` é o `casca-menu` dos testes: a marca com o nome do sistema, o bloco "Perfil" com a seta, a navegação e o "Recolher menu" (seta para a esquerda). O bloco Perfil e o Recolher só aparecem a partir de `lg`. Abaixo de `lg` o menu vira um bloco no topo e os links quebram linha, sem JavaScript (UI-07).
 - O cabeçalho é o `casca-cabecalho` dos testes: nome e perfil do usuário. A seta do usuário (e a do bloco Perfil) abre o `MenuDaConta`, um `<details>` nativo com nome, perfil, sigla e o **Sair**. Abre sem JavaScript; o JS só fecha ao clicar fora ou com Esc.
 - Item ativo do menu: fundo `primary-50`, texto `primary-700` em negrito, ícone preenchido em `primary-600` e a barra de 3px na borda. A linha divisória entra antes de "Editar Perfil" (`separadorAntes` em `icones-navegacao.ts`).
@@ -92,4 +93,4 @@ Conferido sem rolagem no login e no painel em 1024x640, 1280x585, 1366x641, 1440
 
 ## Login
 
-`src/app/(public)/login/page.tsx` segue a print do login: à esquerda a marca (`brand-xl`), o nome do sistema, a PNQT, a descrição, o pontilhado (`spma-pontilhado`), a colagem em losangos e a faixa branca, que atravessa a tela toda; à direita o cartão de acesso (ícone, "Acesso ao sistema", campos de 52px com ícone, olho na senha, botão "Entrar" de 64px, aviso de veracidade) e, sob ele, dentro da faixa, os parceiros (Realização · Apoio). No celular a ordem é marca, cartão e parceiros, e a colagem some.
+`src/app/(public)/login/page.tsx` segue a print do login: à esquerda a marca (`brand-xl`), o nome do sistema, a PNQT, a descrição, o pontilhado (`spma-pontilhado`), a colagem em losangos e a faixa branca, que atravessa a tela toda; à direita o cartão de acesso (ícone, "Acesso ao sistema", campos de 52px com ícone, olho na senha, botão "Entrar" de 64px, aviso de veracidade) e, sob ele, dentro da faixa, os parceiros (Execução: UnB · Realização: Ministério do Turismo). No celular a ordem é marca, cartão e parceiros, e a colagem some.

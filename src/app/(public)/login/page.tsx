@@ -173,30 +173,34 @@ export default async function LoginPage() {
       </main>
 
       {/* Parceiros */}
-      {/* A faixa branca atravessa a tela toda, mas os logos (Realização e
-          Apoio, numa linha só) ficam no canto direito, sob o cartão: a borda
-          direita deles casa com a do cartão, que começa 16px depois do início
+      {/* A faixa branca atravessa a tela toda, mas os logos (Execução: UnB;
+          Realização: Ministério do Turismo, numa linha só) ficam no canto
+          direito, sob o cartão: a borda direita deles casa com a do cartão, que começa 16px depois do início
           da coluna da direita (53vw) e tem no máximo 670px, ou para no
           respiro do <main>. O <main> continua ocupando as duas linhas da
           coluna da direita, por cima da faixa (z-10), então o cartão não
-          muda de lugar.
+          muda de lugar. Com o nome da UnB por extenso a linha é mais larga
+          que o cartão e avança para a esquerda, sob a coluna da marca.
           Os logos assentam no pé da faixa. Em 1024x640 e 1280x585 o cartão
           avança sobre a faixa e sobram ~55px sob ele, daí o respiro de baixo
           de 8px nas janelas baixas, crescendo com a altura até 40px. */}
       <footer className="order-last bg-spma-surface px-6 py-8 sm:px-[52px] lg:order-none lg:col-span-2 lg:col-start-1 lg:row-start-2 lg:flex lg:h-[clamp(84px,14svh,144px)] lg:items-end lg:justify-end lg:pt-0 lg:pr-[max(calc(47vw-686px),clamp(16px,3.6vw,56px))] lg:pb-[clamp(8px,calc(9svh-50px),40px)] lg:pl-0">
         <div className="flex flex-wrap items-center gap-x-6 gap-y-4 lg:flex-nowrap lg:gap-x-[clamp(12px,1.2vw,24px)]">
           <div className={GRUPO_PARCEIRO}>
-            <span className="text-spma-caption text-spma-ink-900">Realização:</span>
-            <span className="flex items-center gap-2">
-              {/* <img> simples: o next/image grava style= e a CSP bloqueia. */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/brand/unb-simbolo.png" alt="" width={65} height={32} />
-              <span className="font-heading text-[24px] leading-none font-bold text-spma-unb-blue">UnB</span>
-            </span>
+            <span className="text-spma-caption text-spma-ink-900">Execução:</span>
+            {/* <img> simples: o next/image grava style= e a CSP bloqueia. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/brand/unb-horizontal.png"
+              alt="Universidade de Brasília"
+              width={1600}
+              height={136}
+              className="h-auto w-[220px] sm:w-[300px] lg:h-[clamp(22px,2.2vw,32px)] lg:w-auto"
+            />
           </div>
           <span aria-hidden="true" className={DIVISOR_PARCEIRO} />
           <div className={GRUPO_PARCEIRO}>
-            <span className="text-spma-caption text-spma-ink-900">Apoio:</span>
+            <span className="text-spma-caption text-spma-ink-900">Realização:</span>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/brand/mtur-governo-federal.png"

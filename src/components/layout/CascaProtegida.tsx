@@ -1,9 +1,10 @@
 // Casca comum de toda rota do grupo (protegido) - UI-01, UI-06, UI-07 -, igual
 // à tela de referência do painel no design system SPMA
 // (docs/design-system.md): menu lateral à esquerda; cabeçalho com os
-// parceiros (a UnB, e o logotipo do Ministério do Turismo com o do Governo do
-// Brasil) e o usuário com a seta do menu da
-// conta; área de conteúdo branca; rodapé com os créditos e a versão.
+// parceiros (Execução: a UnB, com o nome por extenso; Realização: o
+// logotipo do Ministério do Turismo com o do Governo do Brasil) e o usuário
+// com a seta do menu da conta; área de conteúdo branca; rodapé com os
+// créditos e a versão.
 //
 // Server Component: recebe o `usuario` já resolvido por requireSession() no
 // layout, então nenhum componente daqui consulta o banco de novo. Só os
@@ -55,30 +56,40 @@ export function CascaProtegida({
         >
           <div
             role="group"
-            aria-label="Realização e apoio"
-            className="hidden h-11 items-center gap-2.5 border-r border-spma-divider pr-8 md:flex"
+            aria-label="Execução e realização"
+            className="hidden min-h-11 items-center gap-5 border-r border-spma-divider pr-8 md:flex xl:gap-6"
           >
-            {/* UnB à esquerda e o Ministério à direita (pedido do cliente,
-                2026-11-30). */}
-            <span className="flex items-center gap-2">
+            {/* Execução: UnB, à esquerda; Realização: Ministério do Turismo,
+                à direita (pedido do cliente, 2026-11-30). A UnB aparece
+                sempre com o nome por extenso, no logotipo horizontal.
+                Abaixo de `xl` não cabe tudo numa linha ao lado do usuário:
+                os rótulos sobem para cima dos logos, que encolhem. */}
+            <span className="flex flex-col items-start gap-0.5 xl:flex-row xl:items-center xl:gap-2.5">
+              <span className="text-spma-caption text-spma-ink-600">Execução:</span>
               {/* <img> simples, não next/image: o next/image grava
                   style="color:transparent" no elemento, e a CSP do projeto
                   (style-src só com nonce, em proxy.ts) bloqueia atributo
                   style - o mesmo motivo do sr-only em ui/switch.tsx. */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/brand/unb-simbolo.png" alt="" width={69} height={34} />
-              <span className="font-heading text-[26px] leading-none font-bold text-spma-unb-blue">
-                UnB
-              </span>
+              <img
+                src="/brand/unb-horizontal.png"
+                alt="Universidade de Brasília"
+                width={1600}
+                height={136}
+                className="h-5 w-auto xl:h-6 2xl:h-7"
+              />
             </span>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/brand/mtur-governo-federal.png"
-              alt="Ministério do Turismo e Governo do Brasil"
-              width={760}
-              height={180}
-              className="ml-3.5 h-10 w-auto"
-            />
+            <span className="flex flex-col items-start gap-0.5 xl:flex-row xl:items-center xl:gap-2.5">
+              <span className="text-spma-caption text-spma-ink-600">Realização:</span>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/brand/mtur-governo-federal.png"
+                alt="Ministério do Turismo e Governo do Brasil"
+                width={760}
+                height={180}
+                className="h-7 w-auto xl:h-9 2xl:h-10"
+              />
+            </span>
           </div>
 
           <MenuDaConta
