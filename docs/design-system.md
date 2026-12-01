@@ -63,7 +63,7 @@ As duas telas seguem as prints do artefato (grupo **Telas**: `spma-login.png` e 
 | Login: Política de Privacidade, Termos de Uso, Suporte | Fora da tela (pedido do cliente, 2026-11-25) |
 | Login: faixa de parceiros só sob a coluna da marca | A faixa branca atravessa a tela toda; os logos (Execução: UnB · Realização: Ministério do Turismo) ficam no canto direito, sob o cartão, com a borda direita alinhada à dele; com a UnB por extenso a linha avança para a esquerda, sob a coluna da marca (pedido do cliente, 2026-11-30) |
 | Logotipos do Ministério do Turismo e do Governo Federal | Um arquivo só, `public/brand/mtur-governo-federal.png`, no cabeçalho da casca e no login, sempre com o rótulo "Realização:" |
-| Logotipo da UnB | Sempre o símbolo seguido do nome por extenso, `public/brand/unb-horizontal.png`, com o rótulo "Execução:"; nunca o símbolo com a sigla "UnB" (pedido do cliente, 2026-11-30) |
+| Logotipo da UnB | Sempre o símbolo seguido do nome por extenso, `public/brand/unb-horizontal.png`, com o rótulo "Execução:"; nunca o símbolo com a sigla "UnB" (pedido do cliente, 2026-11-30). No arquivo, o nome foi reduzido a 85% do original, com o símbolo no mesmo tamanho (pedido do cliente, 2026-12-01) |
 | Logotipo da empresa desenvolvedora | Fora do login (pedido do cliente, 2026-11-30) |
 | Menu: itens de exemplo (Usuários, Cursos e Projetos…) | Os itens reais de `navegacao.ts`, com os nomes aprovados na revisão de usabilidade |
 | Rodapé: "Versão 1.0.0" | A versão do `package.json` |

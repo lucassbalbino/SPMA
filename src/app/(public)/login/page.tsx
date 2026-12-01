@@ -193,9 +193,9 @@ export default async function LoginPage() {
             <img
               src="/brand/unb-horizontal.png"
               alt="Universidade de Brasília"
-              width={1600}
+              width={1409}
               height={136}
-              className="h-auto w-[220px] sm:w-[300px] lg:h-[clamp(22px,2.2vw,32px)] lg:w-auto"
+              className="h-auto w-[194px] sm:w-[264px] lg:h-[clamp(22px,2.2vw,32px)] lg:w-auto"
             />
           </div>
           <span aria-hidden="true" className={DIVISOR_PARCEIRO} />

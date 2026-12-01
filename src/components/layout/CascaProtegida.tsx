@@ -74,7 +74,7 @@ export function CascaProtegida({
               <img
                 src="/brand/unb-horizontal.png"
                 alt="Universidade de Brasília"
-                width={1600}
+                width={1409}
                 height={136}
                 className="h-5 w-auto xl:h-6 2xl:h-7"
               />
